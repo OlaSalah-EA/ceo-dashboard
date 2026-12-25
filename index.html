@@ -4,763 +4,720 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة المتابعة اليومية - موجز العمل اليومي للمدير العام</title>
-  <!-- خط Cairo العربي من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- مكتبة Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- أيقونات Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            surface: '#f4f6f9',
-            brand: {
-              navy: '#1e3a5f',
-              teal: '#0f766e',
-              emerald: '#10b981',
-              coral: '#ea580c',
-              slate: '#334155',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #0ea5e9;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --purple: #8b5cf6;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f4f6f9;
-      color: #1e293b;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    /* تأثيرات ناعمة للبطاقات */
-    .dashboard-card {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      border: 1px solid #e2e8f0;
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
     }
-    .dashboard-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
-      border-color: #cbd5e1;
+
+    /* Header */
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
     }
-    /* شريط التمرير المخصص */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
     }
-    ::-webkit-scrollbar-track {
+
+    .header-title p {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .sync-badge {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-badge.ok { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
+    .sync-badge.err { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+
+    .btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stats-bar strong { color: var(--text); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 150px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    .card-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .card-count {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+      line-height: 1;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .c-urgent .card-badge { background: var(--danger); }
+    .c-decision .card-badge { background: #0284c7; }
+    .c-agreements .card-badge { background: #4f46e5; }
+    .c-pending .card-badge { background: #f59e0b; }
+    .c-reminders .card-badge { background: #0d9488; }
+    .c-inquiries .card-badge { background: #7c3aed; }
+    .c-erp .card-badge { background: #16a34a; }
+    .c-followups .card-badge { background: #2563eb; }
+    .c-zoho .card-badge { background: #db2777; }
+    .c-meetings .card-badge { background: #334155; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .item-card.done {
+      opacity: 0.68;
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-desc {
+      margin: 8px 0;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    .item-note-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .item-note-row input,
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .item-note-row input { flex: 1; min-width: 200px; }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-grid label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* AI Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
       background: #f1f5f9;
-      border-radius: 999px;
+      font-weight: 800;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    /* حركة فتح النوافذ المنبثقة */
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.96) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.2s ease-out forwards;
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 10px;
+      font-size: 0.95rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <h1>لوحة المتابعة اليومية للمدير العام</h1>
+        <p id="reportDateText">موجز العمل اليومي والإجراءات المطلوبة - الثلاثاء، 22 ديسمبر 2026</p>
+      </div>
+      <div class="header-actions">
+        <span id="syncStatus" class="sync-badge">جاري المزامنة...</span>
+        <button class="btn btn-light" onclick="refreshFromCloud()">تحديث</button>
+        <button class="btn btn-primary" onclick="openAdminModal()">+ إضافة / تحديث البيانات</button>
+      </div>
+    </header>
 
-  <!-- الشريط العلوي (الهيدر) -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        
-        <!-- اليمين: العنوان والتاريخ -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-brand-navy text-white flex items-center justify-center shadow-md shadow-slate-200 shrink-0">
-              <i class="fa-solid fa-bars-progress text-lg"></i>
-            </div>
-            <div>
-              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                لوحة المتابعة اليومية
-              </h1>
-              <p id="headerDate" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
-                <i class="fa-regular fa-calendar text-teal-600"></i>
-                <span>الثلاثاء، 22 ديسمبر 2026</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- أيقونة المدير العام للموبايل فقط -->
-          <div class="flex lg:hidden items-center gap-2">
-            <button onclick="copyShareLink()" title="مشاركة الرابط" class="p-2.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-              <i class="fa-solid fa-share-nodes"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- الوسط: شريط البحث الفوري -->
-        <div class="flex-1 max-w-xl w-full">
-          <div class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input 
-              type="text" 
-              id="searchInput" 
-              oninput="handleSearch(this.value)"
-              placeholder="ابحث داخل جميع البنود، الإيميلات، التذكيرات، أو المواعيد..." 
-              class="w-full pr-10 pl-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition placeholder:text-slate-400"
-            />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- اليسار: أزرار التحكم والمدير العام -->
-        <div class="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
-          <button 
-            onclick="openAdminModal()" 
-            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow transition cursor-pointer"
-          >
-            <i class="fa-solid fa-pen-to-square"></i>
-            <span>إضافة / تحديث البيانات</span>
-          </button>
-
-          <button 
-            onclick="copyShareLink()" 
-            class="hidden lg:inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
-            title="نسخ رابط الصفحة لمشاركته مع المدير"
-          >
-            <i class="fa-solid fa-link"></i>
-            <span>مشاركة الرابط</span>
-          </button>
-
-          <div class="hidden sm:flex items-center gap-2.5 pr-3 border-r border-slate-200">
-            <div class="text-left">
-              <p class="text-xs font-bold text-slate-800 leading-none">المدير العام</p>
-              <p class="text-[11px] text-emerald-600 font-semibold mt-1">موجز تنفيذي</p>
-            </div>
-            <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm shadow-sm">
-              <i class="fa-solid fa-user-tie"></i>
-            </div>
-          </div>
-        </div>
-
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input id="searchInput" class="search-box" type="text" placeholder="ابحث في الإيميلات، التذكيرات، المواعيد، أو ملاحظات المدير..." oninput="renderDashboard()" />
+      <div class="stats-bar">
+        <span>إجمالي البنود: <strong id="totalItems">0</strong></span>
+        <span>المتبقية: <strong id="remainingItems">0</strong></span>
+        <span>المكتملة: <strong id="doneItems">0</strong></span>
       </div>
     </div>
-  </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Cards Grid -->
+    <main id="cardsGrid" class="grid"></main>
+  </div>
 
-    <!-- نتائج البحث الفوري (تظهر فقط عند الكتابة في البحث) -->
-    <section id="searchResultsSection" class="hidden mb-8 bg-white rounded-2xl border border-teal-200 shadow-sm p-5">
-      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-          <i class="fa-solid fa-filter text-teal-600"></i>
-          <span>نتائج البحث</span>
-          <span id="searchCountBadge" class="bg-teal-50 text-teal-700 text-xs px-2.5 py-0.5 rounded-full font-bold">0</span>
-        </h2>
-        <button onclick="clearSearch()" class="text-xs text-slate-500 hover:text-rose-600 font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-xmark"></i> إغلاق البحث
-        </button>
+  <!-- Category Details Modal -->
+  <div id="detailsModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'detailsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detailsTitle">تفاصيل القسم</h2>
+        <button class="btn btn-light" onclick="closeModal('detailsModal')">إغلاق</button>
       </div>
-      <div id="searchResultsList" class="space-y-3"></div>
-    </section>
-
-    <!-- شبكة البطاقات الـ 10 الرئيسية -->
-    <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
-      <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
-    </section>
-
-    <!-- بطاقة موجز التقرير اليومي للمدير في الأسفل -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-chart-pie"></i>
-          </div>
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">موجز التقرير اليومي للمدير</h2>
-            <p class="text-xs sm:text-sm text-slate-500">متابعة فورية لمعدل إنجاز المهام والقرارات اليومية</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 sm:gap-6 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-            <span class="text-xs sm:text-sm text-slate-600 font-medium">إجمالي المهام والبنود:</span>
-            <span id="summaryTotal" class="text-base font-extrabold text-slate-900">0</span>
-          </div>
-          <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span class="text-xs sm:text-sm text-slate-600 font-medium">تم إنجازه:</span>
-            <span id="summaryCompleted" class="text-base font-extrabold text-emerald-600">0</span>
-          </div>
-          <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <span class="text-xs sm:text-sm text-slate-600 font-medium">المتبقي:</span>
-            <span id="summaryRemaining" class="text-base font-extrabold text-amber-600">0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- شريط التقدم (Progress Bar) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-600">
-          <span>نسبة الإنجاز اليومي</span>
-          <span id="summaryPercentage" class="text-teal-700 text-sm">0%</span>
-        </div>
-        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
-          <div id="summaryProgressBar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-600 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- تذييل الصفحة -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>لوحة المتابعة اليومية التنفيذية — جميع البيانات تحفظ تلقائياً في متصفحك (LocalStorage)</p>
-      <button onclick="resetToDefaultData()" class="text-slate-400 hover:text-rose-600 transition underline cursor-pointer">
-        استعادة البيانات الافتراضية (22 ديسمبر 2026)
-      </button>
-    </div>
-  </footer>
-
-  <!-- نافذة عرض تفاصيل القسم (Modal) -->
-  <div id="sectionModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-animate flex flex-col max-h-[90vh]">
-      
-      <!-- رأس النافذة -->
-      <div id="modalHeader" class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
-        <div class="flex items-center gap-3">
-          <div id="modalIconWrap" class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg shadow-sm shrink-0">
-            <i id="modalIcon" class="fa-solid fa-envelope"></i>
-          </div>
-          <div>
-            <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">عنوان القسم</h3>
-            <p id="modalSubtitle" class="text-xs text-slate-500 mt-0.5">عدد البنود: 0</p>
-          </div>
-        </div>
-        <button onclick="closeSectionModal()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
-          <i class="fa-solid fa-xmark text-base"></i>
-        </button>
-      </div>
-
-      <!-- جسم النافذة (قائمة البنود) -->
-      <div id="modalBody" class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 bg-slate-50/30">
-        <!-- يتم توليد البنود هنا -->
-      </div>
-
-      <!-- تذييل النافذة -->
-      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-white flex items-center justify-between shrink-0">
-        <p class="text-xs text-slate-500">يتم حفظ حالة الإنجاز وملاحظات المدير تلقائياً فور التغيير.</p>
-        <button onclick="closeSectionModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition cursor-pointer">
-          إغلاق
-        </button>
-      </div>
-
+      <div id="detailsBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- نافذة وضع الإدارة (Admin Mode - إضافة / تعديل البيانات) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-animate flex flex-col max-h-[90vh]">
-      
-      <!-- رأس نافذة الإدارة -->
-      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-800 text-white shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-teal-500 flex items-center justify-center text-white text-base">
-            <i class="fa-solid fa-sliders"></i>
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold">وضع الإدارة - إضافة وتحديث البيانات</h3>
-            <p class="text-xs text-slate-300">يمكنك تحديث التاريخ، إضافة بنود جديدة، أو تعديل وحذف البنود الحالية</p>
-          </div>
-        </div>
-        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'adminModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>إضافة بند جديد / تحديث تاريخ الموجز</h2>
+        <button class="btn btn-light" onclick="closeModal('adminModal')">إغلاق</button>
       </div>
-
-      <!-- جسم نافذة الإدارة -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
-        
-        <!-- 1. تحديث التاريخ -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-          <label class="block text-sm font-bold text-slate-800 mb-2">
-            <i class="fa-regular fa-calendar text-teal-600 ml-1"></i> تاريخ الموجز اليومي
-          </label>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="adminDateInput" class="flex-1 px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="مثال: الثلاثاء، 22 ديسمبر 2026" />
-            <button onclick="saveAdminDate()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer">
-              حفظ التاريخ
-            </button>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div>
+            <label>عنوان / تاريخ الموجز اليومي</label>
+            <input id="dateInput" type="text" />
+            <button class="btn btn-outline" style="margin-top:8px;" onclick="updateReportDate()">حفظ العنوان والتاريخ</button>
           </div>
-        </div>
-
-        <!-- 2. إضافة بند جديد -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
-          <h4 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-            <i class="fa-solid fa-plus-circle text-emerald-600"></i> إضافة بند جديد
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">القسم</label>
-              <select id="adminSectionSelect" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <!-- تملأ تلقائياً -->
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">الوسم / التصنيف (اختياري)</label>
-              <input type="text" id="adminItemTag" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="مثال: عاجل، تتطلب قراراً، [In-person]" />
-            </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;" />
+          <div>
+            <label>القسم</label>
+            <select id="itemCategory"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">عنوان البند (مطلوب)</label>
-            <input type="text" id="adminItemTitle" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="اكتب عنوان البند أو المهمة..." />
+            <label>العنوان</label>
+            <input id="itemTitle" type="text" placeholder="مثال: اعتماد طلب شراء / إيميل عاجل..." />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">التفاصيل / المطلوب (اختياري)</label>
-            <textarea id="adminItemDetails" rows="3" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="اكتب تفاصيل البند أو الإجراء المطلوب من المدير..."></textarea>
+            <label>التفاصيل / المطلوب</label>
+            <textarea id="itemDesc" rows="3" placeholder="اكتب التفاصيل أو المرفقات أو القرار المطلوب..."></textarea>
           </div>
-          <button onclick="addNewItem()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer flex items-center justify-center gap-2">
-            <i class="fa-solid fa-plus"></i> إضافة البند للقسم
-          </button>
-        </div>
-
-        <!-- 3. إدارة البنود الحالية حسب القسم -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-slate-800">
-              <i class="fa-solid fa-list-check text-indigo-600 ml-1"></i> تعديل أو حذف البنود الحالية
-            </h4>
-            <select id="adminManageFilter" onchange="renderAdminItemsList()" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <!-- تملأ تلقائياً -->
-            </select>
+          <div>
+            <label>المرسل أو الوقت (اختياري)</label>
+            <input id="itemMeta" type="text" placeholder="مثال: إيميل من محمد كيوان | أو 14:30" />
           </div>
-          <div id="adminItemsList" class="space-y-2 max-h-64 overflow-y-auto pl-1">
-            <!-- قائمة البنود للإدارة -->
+          <div>
+            <button class="btn btn-success" onclick="addNewItem()">إضافة وحفظ في السحابة</button>
           </div>
         </div>
-
-      </div>
-
-      <!-- تذييل الإدارة -->
-      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-end shrink-0">
-        <button onclick="closeAdminModal()" class="px-6 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition cursor-pointer">
-          تم وإغلاق
-        </button>
       </div>
     </div>
-  </div>
-
-  <!-- إشعار منبثق (Toast Notification) -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2.5 transition-all">
-    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span id="toastMessage">تم الحفظ بنجاح</span>
   </div>
 
   <script>
-    const STORAGE_KEY = 'gm_daily_brief_dashboard_v1';
+    // ==============================
+    // 1. إعدادات الربط السحابي (غيّر السطرين هنا فقط)
+    // ==============================
+    const CLOUD_CONFIG = {
+   url: 'https://script.google.com/macros/s/AKfycbzyC9TzAtJkY_arnm4lV3ZJ73t65CNPVA1AD_ejHgICJ4u_toqQPf45pH8fZYmNGSNiYw/exec',
+  token: 'iValue@2026',
+  storageKey: 'ceo_dashboard_state_v1'
+    };
 
-    // البيانات الفعلية الافتراضية لتحديث يوم 22 ديسمبر 2026
-    const DEFAULT_DATA = {
-      date: 'الثلاثاء، 22 ديسمبر 2026',
-      sections: [
-        {
-          id: 'urgent',
-          title: 'أولوية قصوى (اعتماد عاجل)',
-          emptySummary: 'لا توجد اعتمادات عاجلة حالياً',
-          defaultSummary: 'لا توجد اعتمادات عاجلة حالياً',
-          icon: 'fa-fire',
-          colorBg: 'bg-orange-500',
-          colorLight: 'bg-orange-50',
-          colorText: 'text-orange-600',
-          borderHover: 'hover:border-orange-300',
-          items: []
-        },
-        {
-          id: 'decision_emails',
-          title: 'إيميلات بحاجة إلى قرار',
-          emptySummary: 'لا توجد إيميلات بحاجة إلى قرار',
-          defaultSummary: 'مشروع AHDA رقم 0373، محضر التفاوض مع بيدار',
-          icon: 'fa-envelope-open-text',
-          colorBg: 'bg-emerald-600',
-          colorLight: 'bg-emerald-50',
-          colorText: 'text-emerald-700',
-          borderHover: 'hover:border-emerald-300',
-          items: [
-            {
-              id: 'de-1',
-              tag: 'عاجل - تتطلب مراجعة/اعتماد',
-              title: 'إيميل من رامي (AHDA Project 0373 Expenses forecast in 2027 (URGENT))',
-              details: 'أرسل التوقعات الشهرية للمصاريف الإضافية لمشروع AHDA رقم 0373 خلال عام 2027، بإجمالي 320,000 (العملة غير محددة)، باستثناء الرواتب الحالية، وتشمل تكاليف 15 ورشة عمل، والمشتريات المباشرة، والمنتقد، وتوقيع الاتفاقيات، وزيارات المستثمرين.\nالمطلوب: مراجعتك واعتماد التقديرات (مع التحقق من عدم إدراج تكاليف الرواتب والمقاولين الفرعيين).',
-              completed: false,
-              note: ''
-            },
-            {
-              id: 'de-2',
-              tag: 'تتطلب قراراً',
-              title: 'إيميل من مها محضر اجتماع التفاوض مع بيدار',
-              details: 'تم الانتهاء من تحديث دليلي الإدارة القانونية والحوكمة والمخاطر والالتزام (مع ملف متابعة الملاحظات).\nالمطلوب: موافقتك على مشاركة النسخ المحدثة مع الشركة.',
-              completed: false,
-              note: ''
-            }
-          ]
-        },
-        {
-          id: 'agreements_emails',
-          title: 'إيميلات اتفاقيات',
-          emptySummary: 'لا توجد إيميلات اتفاقيات حالياً',
-          defaultSummary: 'اتفاقية WasCash، مسودة شراكة منصة أمناء',
-          icon: 'fa-file-signature',
-          colorBg: 'bg-[#1e3a5f]',
-          colorLight: 'bg-sky-50',
-          colorText: 'text-[#1e3a5f]',
-          borderHover: 'hover:border-sky-300',
-          items: [
-            {
-              id: 'ae-1',
-              tag: 'تتطلب قراراً',
-              title: 'إيميل من محمد كيوان (WasCash Agreement)',
-              details: 'اتفاقية WASCASH التوصية بعدم التوقيع بالصيغة الحالية (مخاطر: عدم منافسة 3 سنوات، إنهاء خلال 7 أيام بلا تعويض).\nالمطلوب: موافقتك على تجهيز رد للتفاوض وطلب اجتماع.',
-              completed: false,
-              note: ''
-            },
-            {
-              id: 'ae-2',
-              tag: 'تتطلب إجراء/قراراً',
-              title: 'إيميل من محمد كيوان (مسودة عقد شراكة منصة أمناء)',
-              details: 'التحفظ على نسبة عمولة الإحالة البالغة 25% لارتفاعها وتآكل هامش الربح (خاصة في التراخيص ذات السعر الثابت)، وعدم وضوح شروط الدفع (هل هي مربوطة بالتحصيل back-to-back أم بشهادة الإنجاز CoC).\nالمطلوب: موافقتك على استشارة ومراجعة هذه النقاط التجارية مع رامي العابد.',
-              completed: false,
-              note: ''
-            }
-          ]
-        },
-        {
-          id: 'pending_emails',
-          title: 'إيميلات عالقة',
-          emptySummary: 'لا توجد إيميلات عالقة حالياً',
-          defaultSummary: 'AHDA EPMO، تقييم الفريق، شرائح SGDM وغيرها',
-          icon: 'fa-clock-rotate-left',
-          colorBg: 'bg-slate-600',
-          colorLight: 'bg-slate-100',
-          colorText: 'text-slate-700',
-          borderHover: 'hover:border-slate-300',
-          items: [
-            { id: 'pe-1', tag: 'عالق', title: 'AHDA EPMO Teams costs', details: '', completed: false, note: '' },
-            { id: 'pe-2', tag: 'عالق', title: 'Consulting team year-end evaluation', details: '', completed: false, note: '' },
-            { id: 'pe-3', tag: 'عالق', title: 'SGDM Slides for discussion (with RM focus)', details: '', completed: false, note: '' },
-            { id: 'pe-4', tag: 'عالق', title: 'Recommendation: Recognition for the Al-Ansa Project Team', details: '', completed: false, note: '' },
-            { id: 'pe-5', tag: 'عالق', title: 'AHDA EPMO Engagement: Weekly Status Report', details: '', completed: false, note: '' },
-            { id: 'pe-6', tag: 'عالق', title: 'Official Notice - Update of Payment Destination and Bank Account Details', details: '', completed: false, note: '' }
-          ]
-        },
-        {
-          id: 'reminders',
-          title: 'تذكيرات',
-          emptySummary: 'لا توجد تذكيرات حالياً',
-          defaultSummary: 'تواصل مع حمزة، أجندة بدر، تحديث الكليك، اتفاقيات',
-          icon: 'fa-bell',
-          colorBg: 'bg-[#172554]',
-          colorLight: 'bg-indigo-50',
-          colorText: 'text-[#172554]',
-          borderHover: 'hover:border-indigo-300',
-          items: [
-            { id: 'rem-1', tag: 'تذكير', title: 'التواصل مع حمزة عبد الله بخصوص تشيك الـ الخاصة به', details: '', completed: false, note: '' },
-            { id: 'rem-2', tag: 'تذكير', title: 'إرسال أجندة الاجتماع الدوري مع بدر', details: '', completed: false, note: '' },
-            { id: 'rem-3', tag: 'تذكير', title: 'تواصل مع خدمة عملاء البنك لتحديث الكليك', details: '', completed: false, note: '' },
-            { id: 'rem-4', tag: 'تذكير', title: 'مراجعة اتفاقية BD partners', details: '', completed: false, note: '' },
-            { id: 'rem-5', tag: 'تذكير', title: 'مراجعة اتفاقيات يعقوب', details: '1. annex 1 to iValue Alkhaleej contract for EY project\n2. Business Development sharing agreement', completed: false, note: '' },
-            { id: 'rem-6', tag: 'تذكير', title: '(POS-290626-OPENAI) إرسال فاتورة إلى مالية', details: '', completed: false, note: '' },
-            { id: 'rem-7', tag: 'تذكير', title: 'إرسال تعريف على آسيا', details: '', completed: false, note: '' },
-            { id: 'rem-8', tag: 'تذكير', title: 'مراجعة عقد الموظفين الأردني غير محدد المدة', details: '', completed: false, note: '' },
-            { id: 'rem-9', tag: 'تذكير', title: 'إرسال إيميل بخصوص (CFO) مسودة قرار الإداري - تعيين وليد عوض الله', details: '', completed: false, note: '' },
-            { id: 'rem-10', tag: 'تذكير', title: 'إرسال الإيميل الخاص بالترقيات', details: '', completed: false, note: '' },
-            { id: 'rem-11', tag: 'تذكير', title: 'إرسال صور الأردن إلى بدر', details: '', completed: false, note: '' }
-          ]
-        },
-        {
-          id: 'inquiries',
-          title: 'استفسارات',
-          emptySummary: 'لا توجد استفسارات حالياً',
-          defaultSummary: 'بخصوص شحادة أبو حلا',
-          icon: 'fa-circle-question',
-          colorBg: 'bg-blue-800',
-          colorLight: 'bg-blue-50',
-          colorText: 'text-blue-800',
-          borderHover: 'hover:border-blue-300',
-          items: [
-            { id: 'inq-1', tag: 'استفسار', title: 'بخصوص شحادة أبو حلا شو أردله إذا تواصل معي.', details: '', completed: false, note: '' }
-          ]
-        },
-        {
-          id: 'erp_approvals',
-          title: 'موافقات على ERP',
-          emptySummary: 'لا توجد طلبات معلقة',
-          defaultSummary: 'لا توجد طلبات معلقة',
-          icon: 'fa-check-double',
-          colorBg: 'bg-green-600',
-          colorLight: 'bg-green-50',
-          colorText: 'text-green-700',
-          borderHover: 'hover:border-green-300',
-          items: []
-        },
-        {
-          id: 'followups',
-          title: 'متابعات',
-          emptySummary: 'لا توجد متابعات حالياً',
-          defaultSummary: 'اجتماع مها، فواتير اشتراكات الـ AI',
-          icon: 'fa-rotate',
-          colorBg: 'bg-cyan-600',
-          colorLight: 'bg-cyan-50',
-          colorText: 'text-cyan-700',
-          borderHover: 'hover:border-cyan-300',
-          items: [
-            { id: 'fu-1', tag: 'متابعة', title: 'نتيجة اجتماع مها غريب محمد رياض.', details: '', completed: false, note: '' },
-            {
-              id: 'fu-2',
-              tag: 'جدول فواتير',
-              title: 'فواتير اشتراكات الـ AI',
-              details: 'تفاصيل الفواتير المسجلة بالدرهم الإماراتي (AED) والدولار الأمريكي (USD):',
-              tableData: [
-                { date: '27-11-2026', narrative: 'POS-241126-ANTHROPIC', aed: '75.81 AED', usd: '19.99 USD' },
-                { date: '02-11-2026', narrative: 'POS-291026-OPENAI', aed: '79.61 AED', usd: '20.99 USD' },
-                { date: '27-10-2026', narrative: 'POS-241026-ANTHROPIC', aed: '75.82 AED', usd: '19.99 USD' },
-                { date: '15-10-2026', narrative: 'POS-121026-OPENAI', aed: '749.68 AED', usd: '197.70 USD' },
-                { date: '02-10-2026', narrative: 'POS-290926-OPENAI', aed: '79.61 AED', usd: '20.99 USD' },
-                { date: '28-09-2026', narrative: 'POS-240926-ANTHROPIC', aed: '75.82 AED', usd: '19.99 USD' },
-                { date: '01-09-2026', narrative: 'POS-290826-OPENAI', aed: '79.61 AED', usd: '20.99 USD' }
-              ],
-              completed: false,
-              note: ''
-            }
-          ]
-        },
-        {
-          id: 'zoho_approvals',
-          title: 'موافقات على زوهو',
-          emptySummary: 'لا توجد أوراق للتوقيع حالياً',
-          defaultSummary: 'لا توجد أوراق للتوقيع حالياً',
-          icon: 'fa-signature',
-          colorBg: 'bg-teal-600',
-          colorLight: 'bg-teal-50',
-          colorText: 'text-teal-700',
-          borderHover: 'hover:border-teal-300',
-          items: []
-        },
-        {
-          id: 'meetings',
-          title: 'مواعيد اليوم',
-          emptySummary: 'لا توجد مواعيد مجدولة اليوم',
-          defaultSummary: '6 اجتماعات مجدولة اليوم (من 11:00 حتى 18:00)',
-          icon: 'fa-calendar-days',
-          colorBg: 'bg-slate-500',
-          colorLight: 'bg-slate-100',
-          colorText: 'text-slate-700',
-          borderHover: 'hover:border-slate-300',
-          items: [
-            { id: 'mt-1', tag: '11:00', title: '11:00 - اجتماع متابعة - IT', details: '', completed: false, note: '' },
-            { id: 'mt-2', tag: '12:30 [In-person]', title: '12:30 - اجتماع مناقشة - مها الزهراني [In-person]', details: '', completed: false, note: '' },
-            { id: 'mt-3', tag: '13:30 [In-person]', title: '13:30 - اجتماع مناقشة - محمد رياض [In-person]', details: '', completed: false, note: '' },
-            { id: 'mt-4', tag: '14:30', title: '14:30 - اجتماع مناقشة - إبراهيم عريك', details: '', completed: false, note: '' },
-            { id: 'mt-5', tag: '15:30 [In-person]', title: '15:30 - اجتماع مناقشة الموازنة [In-person]', details: '', completed: false, note: '' },
-            { id: 'mt-6', tag: '18:00', title: '18:00 - اجتماع دوري - محمد كيوان', details: '', completed: false, note: '' }
-          ]
-        }
+    const CATEGORIES = [
+      { id: 'urgent', title: 'أولوية قصوى', badge: 'عاجل', cls: 'c-urgent', hint: 'اعتماد عاجل وإجراءات فورية' },
+      { id: 'decision', title: 'إيميلات بحاجة إلى قرار', badge: 'قرار', cls: 'c-decision', hint: 'بانتظار مراجعة أو موافقة' },
+      { id: 'agreements', title: 'إيميلات اتفاقيات', badge: 'عقود', cls: 'c-agreements', hint: 'اتفاقيات وشراكات قيد التفاوض' },
+      { id: 'pending', title: 'إيميلات عالقة', badge: 'معلّق', cls: 'c-pending', hint: 'بانتظار متابعة أو رد خارجي' },
+      { id: 'reminders', title: 'تذكيرات', badge: 'تذكير', cls: 'c-reminders', hint: 'مهام ورسائل يومية مطلوبة' },
+      { id: 'inquiries', title: 'استفسارات', badge: 'سؤال', cls: 'c-inquiries', hint: 'استفسارات بانتظار توجيهك' },
+      { id: 'erp', title: 'موافقات على ERP', badge: 'ERP', cls: 'c-erp', hint: 'اعتمادات وطلبات النظام' },
+      { id: 'followups', title: 'متابعات', badge: 'متابعة', cls: 'c-followups', hint: 'نتائج اجتماعات وفواتير اشتراكات' },
+      { id: 'zoho', title: 'موافقات على زوهو', badge: 'Zoho', cls: 'c-zoho', hint: 'أوراق لتوقيعك على زوهو' },
+      { id: 'meetings', title: 'مواعيد', badge: 'اليوم', cls: 'c-meetings', hint: 'جدول اجتماعات اليوم' }
+    ];
+
+    const AI_INVOICES = [
+      { date: '27-11-2026', narrative: 'POS-241126-ANTHROPIC', aed: '75.81', usd: '19.99' },
+      { date: '02-11-2026', narrative: 'POS-291026-OPENAI', aed: '79.61', usd: '20.99' },
+      { date: '27-10-2026', narrative: 'POS-241026-ANTHROPIC', aed: '75.82', usd: '19.99' },
+      { date: '15-10-2026', narrative: 'POS-121026-OPENAI', aed: '749.68', usd: '197.70' },
+      { date: '02-10-2026', narrative: 'POS-290926-OPENAI', aed: '79.61', usd: '20.99' },
+      { date: '28-09-2026', narrative: 'POS-240926-ANTHROPIC', aed: '75.82', usd: '19.99' },
+      { date: '01-09-2026', narrative: 'POS-290826-OPENAI', aed: '79.61', usd: '20.99' }
+    ];
+
+    const DEFAULT_STATE = {
+      reportDate: 'موجز العمل اليومي والإجراءات المطلوبة - الثلاثاء، 22 ديسمبر 2026',
+      items: [
+        // قرار
+        { id: 'i1', category: 'decision', title: 'AHDA Project 0373 Expenses forecast in 2027 (URGENT)', meta: 'إيميل من رامي | عاجل - تتطلب مراجعة/اعتماد', desc: 'أرسل التوقعات الشهرية للمصاريف الإضافية لمشروع AHDA رقم 0373 خلال عام 2027 بإجمالي 320,000 (العملة غير محددة)، باستثناء الرواتب الحالية، وتشمل تكاليف 15 ورشة عمل، والمشتريات المباشرة، والتنقل، وتوقيع الاتفاقيات، وزيارات المستثمرين.\nالمطلوب: مراجعتك واعتماد التقديرات (مع التحقق من عدم إدراج تكاليف الرواتب والمقاولين الفرعيين).', done: false, note: '' },
+        { id: 'i2', category: 'decision', title: 'محضر اجتماع التفاوض مع ليدار', meta: 'إيميل من مها | تتطلب قراراً', desc: 'تم الانتهاء من تحديث دليلي الإدارة القانونية والحوكمة والمخاطر والالتزام (مع ملف متابعة الملاحظات).\nالمطلوب: موافقتك على مشاركة النسخ المحدثة مع الشركة.', done: false, note: '' },
+
+        // اتفاقيات
+        { id: 'i3', category: 'agreements', title: 'WasCash Agreement', meta: 'إيميل من محمد كيوان | تتطلب قراراً', desc: 'التوصية بعدم التوقيع بالصيغة الحالية (مخاطر: عدم منافسة 3 سنوات، إنهاء خلال 7 أيام بلا تعويض).\nالمطلوب: موافقتك على تجهيز رد للتفاوض وطلب اجتماع.', done: false, note: '' },
+        { id: 'i4', category: 'agreements', title: 'مسودة عقد شراكة منصة أمناء', meta: 'إيميل من محمد كيوان | تتطلب إجراء/قراراً', desc: 'التحفظ على نسبة عمولة الإحالة البالغة 25% لارتفاعها وتآكل هامش الربح (خاصة في التراخيص ذات السعر الثابت)، وعدم وضوح شروط الدفع (هل هي مربوطة بالتحصيل back-to-back أم بشهادة الإنجاز CoC).\nالمطلوب: موافقتك على استشارة ومراجعة هذه النقاط التجارية مع رامي العابد.', done: false, note: '' },
+
+        // عالقة
+        { id: 'i5', category: 'pending', title: 'AHDA EPMO Teams costs', meta: 'إيميل عالق', desc: 'بانتظار رد أو إجراء.', done: false, note: '' },
+        { id: 'i6', category: 'pending', title: 'Consulting team year end evaluation', meta: 'إيميل عالق', desc: 'بانتظار التقييم السنوي.', done: false, note: '' },
+        { id: 'i7', category: 'pending', title: 'SGOM Slides for discussion (with RM focus)', meta: 'إيميل عالق', desc: 'بانتظار المراجعة.', done: false, note: '' },
+        { id: 'i8', category: 'pending', title: 'Recommendation: Recognition for the Al-Ahsa Project Team', meta: 'إيميل عالق', desc: 'بانتظار التوجيه.', done: false, note: '' },
+        { id: 'i9', category: 'pending', title: 'AHDA EPMO Engagement: Weekly Status Report', meta: 'إيميل عالق', desc: 'تقرير الحالة الأسبوعي.', done: false, note: '' },
+        { id: 'i10', category: 'pending', title: 'Official Notice - Update of Payment Destination and Bank Account Details', meta: 'إيميل عالق', desc: 'إشعار رسمي بتحديث بيانات الحساب البنكي.', done: false, note: '' },
+
+        // استفسارات
+        { id: 'i11', category: 'inquiries', title: 'بخصوص شحادة أبو حلا', meta: 'استفسار', desc: 'شو أردله إذا تواصل معي؟', done: false, note: '' },
+
+        // متابعات
+        { id: 'i12', category: 'followups', title: 'نتيجة اجتماع مها عربك محمد رياض', meta: 'متابعة', desc: 'متابعة مخرجات الاجتماع.', done: false, note: '' },
+        { id: 'i13', category: 'followups', title: 'فواتير اشتراكات AI', meta: 'متابعة | جدول مفصل', desc: 'فواتير Anthropic وOpenAI من سبتمبر إلى نوفمبر 2026.', done: false, note: '', isAiTable: true },
+
+        // تذكيرات
+        { id: 'i14', category: 'reminders', title: 'التواصل مع حمزة عبد الله بخصوص تشيك الـ الخاصة به', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i15', category: 'reminders', title: 'إرسال أجندة الاجتماع الدوري مع بدر', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i16', category: 'reminders', title: 'تواصل مع خدمة عملاء البنك لتحديث الكليك', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i17', category: 'reminders', title: 'مراجعة اتفاقية BD partners', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i18', category: 'reminders', title: 'مراجعة اتفاقيات يعقوب', meta: 'تذكير', desc: '1. annex 1 to iValue Alkhaleej contract for EY project\n2. Business Development sharing agreement', done: false, note: '' },
+        { id: 'i19', category: 'reminders', title: 'إرسال فاتورة POS-290826-OPENAI إلى المالية', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i20', category: 'reminders', title: 'إرسال تعريف على آسيا', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i21', category: 'reminders', title: 'مراجعة عقد الموظفين الأردني غير محدد المدة', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i22', category: 'reminders', title: 'إرسال إيميل بخصوص (CFO) مسودة قرار الإداري - تعيين وليد عوض الله', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i23', category: 'reminders', title: 'إرسال الإيميل الخاص بالترقيات', meta: 'تذكير', desc: '', done: false, note: '' },
+        { id: 'i24', category: 'reminders', title: 'إرسال صور الأردن إلى بدر', meta: 'تذكير', desc: '', done: false, note: '' },
+
+        // مواعيد
+        { id: 'i25', category: 'meetings', title: 'IT - اجتماع متابعة', meta: '11:00', desc: '', done: false, note: '' },
+        { id: 'i26', category: 'meetings', title: 'اجتماع مناقشة - مها الزهراني', meta: '12:30 | In-person', desc: '', done: false, note: '' },
+        { id: 'i27', category: 'meetings', title: 'اجتماع مناقشة - محمد رياض', meta: '13:30 | In-person', desc: '', done: false, note: '' },
+        { id: 'i28', category: 'meetings', title: 'اجتماع مناقشة - إبراهيم عربك', meta: '14:30', desc: '', done: false, note: '' },
+        { id: 'i29', category: 'meetings', title: 'اجتماع مناقشة الموازنة', meta: '15:30 | In-person', desc: '', done: false, note: '' },
+        { id: 'i30', category: 'meetings', title: 'اجتماع دوري - محمد كيوان', meta: '18:00', desc: '', done: false, note: '' }
       ]
     };
 
-    let appData = null;
-    let activeSectionId = null;
+    let state = structuredClone(DEFAULT_STATE);
+    let currentCategoryId = null;
 
-    // تحميل البيانات من localStorage أو استخدام البيانات الافتراضية
-    function loadData() {
+    function setSyncStatus(text, type = '') {
+      const el = document.getElementById('syncStatus');
+      el.textContent = text;
+      el.className = 'sync-badge' + (type ? ' ' + type : '');
+    }
+
+    function isCloudConfigured() {
+      return CLOUD_CONFIG.url && CLOUD_CONFIG.url.startsWith('https://');
+    }
+
+    async function loadDashboardState() {
+      // 1. قراءة النسخة المحلية فوراً
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          appData = JSON.parse(saved);
-        } else {
-          appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-          saveData();
+        const raw = localStorage.getItem(CLOUD_CONFIG.storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) state = parsed;
         }
-      } catch (e) {
-        console.error('Error loading data:', e);
-        appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      } catch (e) {}
+
+      if (!isCloudConfigured()) {
+        setSyncStatus('حفظ محلي فقط (أضف رابط /exec)', 'err');
+        return;
       }
-    }
 
-    function saveData() {
+      // 2. سحب أحدث نسخة من Google Sheet
+      setSyncStatus('جاري التحميل من السحابة...');
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        console.error('Error saving data:', e);
-      }
-    }
-
-    function resetToDefaultData() {
-      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveData();
-      renderDashboard();
-      showToast('تمت استعادة البيانات الافتراضية بنجاح');
-    }
-
-    // إشعار Toast
-    function showToast(message, isError = false) {
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
-      const toastIcon = document.getElementById('toastIcon');
-      toastMessage.textContent = message;
-      toastIcon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    // نسخ رابط الصفحة
-    function copyShareLink() {
-      const url = window.location.href;
-      const tempInput = document.createElement('input');
-      tempInput.value = url;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ رابط لوحة المتابعة لمشاركته مع المدير العام');
+        const res = await fetch(
+          `${CLOUD_CONFIG.url}?token=${encodeURIComponent(CLOUD_CONFIG.token)}`,
+          { method: 'GET', cache: 'no-store' }
+        );
+        const data = await res.json();
+        if (data && data.ok && data.payload) {
+          const cloudState = typeof data.payload === 'string' ? JSON.parse(data.payload) : data.payload;
+          if (cloudState && Array.isArray(cloudState.items) && cloudState.items.length > 0) {
+            state = cloudState;
+            localStorage.setItem(CLOUD_CONFIG.storageKey, JSON.stringify(state));
+          }
+          setSyncStatus('متزامن مع السحابة ✓', 'ok');
+        } else {
+          setSyncStatus('تحقق من رمز SECRET_TOKEN', 'err');
+        }
       } catch (err) {
-        showToast('تعذر نسخ الرابط تلقائياً', true);
+        console.warn('تعذر الجلب من السحابة:', err);
+        setSyncStatus('وضع غير متصل (محلي)', 'err');
       }
-      document.body.removeChild(tempInput);
     }
 
-    // عرض لوحة التحكم الرئيسية والبطاقات
+    async function saveDashboardState() {
+      try {
+        localStorage.setItem(CLOUD_CONFIG.storageKey, JSON.stringify(state));
+      } catch (e) {}
+
+      if (!isCloudConfigured()) {
+        setSyncStatus('تم الحفظ محلياً فقط', 'err');
+        return false;
+      }
+
+      setSyncStatus('جاري الحفظ في السحابة...');
+      try {
+        const res = await fetch(CLOUD_CONFIG.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ token: CLOUD_CONFIG.token, payload: state })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          setSyncStatus('تم الحفظ في السحابة ✓', 'ok');
+          return true;
+        }
+        setSyncStatus('خطأ في صلاحية الحفظ', 'err');
+        return false;
+      } catch (err) {
+        console.error('فشل الحفظ السحابي:', err);
+        setSyncStatus('فشل الحفظ السحابي (حُفظ محلياً)', 'err');
+        return false;
+      }
+    }
+
+    async function refreshFromCloud() {
+      await loadDashboardState();
+      renderDashboard();
+      if (currentCategoryId) openCategoryModal(currentCategoryId);
+    }
+
     function renderDashboard() {
-      document.querySelector('#headerDate span').textContent = appData.date;
+      document.getElementById('reportDateText').textContent = state.reportDate;
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const total = state.items.length;
+      const done = state.items.filter(i => i.done).length;
+      document.getElementById('totalItems').textContent = total;
+      document.getElementById('doneItems').textContent = done;
+      document.getElementById('remainingItems').textContent = total - done;
 
       const grid = document.getElementById('cardsGrid');
       grid.innerHTML = '';
 
-      let totalItems = 0;
-      let completedItems = 0;
+      CATEGORIES.forEach(cat => {
+        const catItems = state.items.filter(i => {
+          if (i.category !== cat.id) return false;
+          if (!query) return true;
+          return (
+            (i.title || '').toLowerCase().includes(query) ||
+            (i.desc || '').toLowerCase().includes(query) ||
+            (i.meta || '').toLowerCase().includes(query) ||
+            (i.note || '').toLowerCase().includes(query)
+          );
+        });
 
-      appData.sections.forEach(section => {
-        const count = section.items.length;
-        const doneCount = section.items.filter(i => i.completed).length;
-        totalItems += count;
-        completedItems += doneCount;
-
-        const summaryText = count === 0 ? section.emptySummary : section.defaultSummary;
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.onclick = () => openSectionModal(section.id);
-        card.className = `dashboard-card text-right bg-white rounded-2xl p-5 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500/40 ${section.borderHover} relative overflow-hidden`;
-
-        // شارة صغيرة إذا اكتمل القسم
-        const allDoneBadge = (count > 0 && doneCount === count)
-          ? `<span class="absolute top-3 left-3 text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check ml-1"></i>مكتمل</span>`
-          : (doneCount > 0 ? `<span class="absolute top-3 left-3 text-[10px] font-bold bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">${doneCount}/${count} منجز</span>` : '');
-
+        const remaining = catItems.filter(i => !i.done).length;
+        const card = document.createElement('div');
+        card.className = `card ${cat.cls}`;
+        card.onclick = () => openCategoryModal(cat.id);
         card.innerHTML = `
-          ${allDoneBadge}
-          <div class="flex items-center justify-between gap-2 w-full mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl ${section.colorBg} text-white flex items-center justify-center text-lg shadow-sm shrink-0">
-                <i class="fa-solid ${section.icon}"></i>
-              </div>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug">${section.title}</h3>
-            </div>
+          <div class="card-top">
+            <h3 class="card-title">${cat.title}</h3>
+            <span class="card-badge">${cat.badge}</span>
           </div>
-
-          <div class="flex items-baseline justify-between mb-3">
-            <span class="text-4xl font-extrabold text-slate-900 tracking-tight">${count}</span>
-            <span class="text-xs font-semibold ${section.colorText} ${section.colorLight} px-2.5 py-1 rounded-lg">
-              ${count === 0 ? 'فارغ' : 'عرض التفاصيل'} <i class="fa-solid fa-chevron-left mr-1 text-[10px]"></i>
-            </span>
-          </div>
-
-          <p class="text-xs text-slate-500 font-medium line-clamp-1 w-full border-t border-slate-100 pt-3">
-            ${summaryText}
-          </p>
+          <div class="card-count">${catItems.length}</div>
+          <p class="card-sub">${catItems.length === 0 ? 'لا توجد بنود حالياً' : `المتبقي: ${remaining} | ${cat.hint}`}</p>
         `;
         grid.appendChild(card);
       });
-
-      // تحديث بطاقة موجز التقرير اليومي
-      const remaining = totalItems - completedItems;
-      const pct = totalItems === 0 ? 0 : Math.round((completedItems / totalItems) * 100);
-
-      document.getElementById('summaryTotal').textContent = totalItems;
-      document.getElementById('summaryCompleted').textContent = completedItems;
-      document.getElementById('summaryRemaining').textContent = remaining;
-      document.getElementById('summaryPercentage').textContent = pct + '%';
-      document.getElementById('summaryProgressBar').style.width = pct + '%';
     }
 
-    // فتح نافذة تفاصيل القسم
-    function openSectionModal(sectionId) {
-      activeSectionId = sectionId;
-      const section = appData.sections.find(s => s.id === sectionId);
-      if (!section) return;
+    function openCategoryModal(categoryId) {
+      currentCategoryId = categoryId;
+      const cat = CATEGORIES.find(c => c.id === categoryId);
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
-      document.getElementById('modalTitle').textContent = section.title;
-      document.getElementById('modalSubtitle').textContent = `إجمالي البنود: ${section.items.length} | المنجز: ${section.items.filter(i => i.completed).length}`;
-      const iconWrap = document.getElementById('modalIconWrap');
-      iconWrap.className = `w-11 h-11 rounded-xl flex items-center justify-center text-white text-lg shadow-sm shrink-0 ${section.colorBg}`;
-      document.getElementById('modalIcon').className = `fa-solid ${section.icon}`;
-
-      const body = document.getElementById('modalBody');
+      document.getElementById('detailsTitle').textContent = cat.title;
+      const body = document.getElementById('detailsBody');
       body.innerHTML = '';
 
-      if (section.items.length === 0) {
-        body.innerHTML = `
-          <div class="text-center py-12 bg-white rounded-2xl border border-dashed border-slate-200">
-            <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-              <i class="fa-solid ${section.icon}"></i>
-            </div>
-            <p class="text-sm font-bold text-slate-700">${section.emptySummary}</p>
-            <p class="text-xs text-slate-400 mt-1">يمكنك إضافة بنود جديدة من زر "إضافة / تحديث البيانات" في الأعلى.</p>
-          </div>
-        `;
-      } else {
-        section.items.forEach((item, index) => {
-          const itemEl = document.createElement('div');
-          itemEl.className = `bg-white rounded-2xl border transition p-4 sm:p-5 shadow-xs ${item.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'}`;
+      const items = state.items.filter(i => {
+        if (i.category !== categoryId) return false;
+        if (!query) return true;
+        return (
+          (i.title || '').toLowerCase().includes(query) ||
+          (i.desc || '').toLowerCase().includes(query) ||
+          (i.meta || '').toLowerCase().includes(query) ||
+          (i.note || '').toLowerCase().includes(query)
+        );
+      });
 
-          // جدول فواتير الـ AI إن وجد
-          let tableHtml = '';
-          if (item.tableData && item.tableData.length > 0) {
-            tableHtml = `
-              <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
-                <table class="w-full text-xs sm:text-sm text-right border-collapse">
-                  <thead class="bg-slate-100 text-slate-700 font-bold">
+      if (items.length === 0) {
+        body.innerHTML = '<div class="empty-state">لا توجد بنود في هذا القسم حالياً.</div>';
+      } else {
+        items.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'item-card' + (item.done ? ' done' : '');
+          let aiTableHtml = '';
+          if (item.isAiTable) {
+            aiTableHtml = `
+              <div class="table-wrap">
+                <table>
+                  <thead>
                     <tr>
-                      <th class="py-2.5 px-3 border-b border-slate-200">Value Date</th>
-                      <th class="py-2.5 px-3 border-b border-slate-200">Narrative</th>
-                      <th class="py-2.5 px-3 border-b border-slate-200">AED</th>
-                      <th class="py-2.5 px-3 border-b border-slate-200">USD</th>
+                      <th>التاريخ (Value Date)</th>
+                      <th>البيان (Narrative)</th>
+                      <th>AED</th>
+                      <th>USD</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-slate-100 bg-white">
-                    ${item.tableData.map(row => `
-                      <tr class="hover:bg-slate-50 transition">
-                        <td class="py-2 px-3 font-medium text-slate-700 whitespace-nowrap" dir="ltr">${row.date}</td>
-                        <td class="py-2 px-3 font-mono text-xs text-slate-800 whitespace-nowrap" dir="ltr">${row.narrative}</td>
-                        <td class="py-2 px-3 font-bold text-teal-700 whitespace-nowrap" dir="ltr">${row.aed}</td>
-                        <td class="py-2 px-3 font-bold text-slate-700 whitespace-nowrap" dir="ltr">${row.usd}</td>
+                  <tbody>
+                    ${AI_INVOICES.map(r => `
+                      <tr>
+                        <td>${r.date}</td>
+                        <td>${r.narrative}</td>
+                        <td>${r.aed}</td>
+                        <td>${r.usd}</td>
                       </tr>
                     `).join('')}
                   </tbody>
@@ -769,274 +726,119 @@
             `;
           }
 
-          const detailsHtml = item.details
-            ? `<p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(item.details)}</p>`
-            : '';
-
-          const tagHtml = item.tag
-            ? `<span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 mb-1.5">${escapeHtml(item.tag)}</span>`
-            : '';
-
-          itemEl.innerHTML = `
-            <div class="flex items-start gap-3">
-              <label class="mt-0.5 flex items-center cursor-pointer shrink-0" title="وضع علامة تم الإنجاز">
-                <input 
-                  type="checkbox" 
-                  ${item.completed ? 'checked' : ''} 
-                  onchange="toggleItemComplete('${section.id}', '${item.id}', this.checked)"
-                  class="w-5 h-5 rounded-md accent-emerald-600 cursor-pointer"
-                />
-              </label>
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    ${tagHtml}
-                    <h4 class="text-sm sm:text-base font-bold leading-snug ${item.completed ? 'line-through text-slate-400' : 'text-slate-900'}">
-                      ${index + 1}. ${escapeHtml(item.title)}
-                    </h4>
-                  </div>
-                  ${item.completed ? '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">تم الإنجاز</span>' : ''}
-                </div>
-                ${detailsHtml}
-                ${tableHtml}
-
-                <!-- حقل قرار المدير / الملاحظة -->
-                <div class="mt-3.5 pt-3 border-t border-slate-100">
-                  <label class="block text-xs font-bold text-slate-600 mb-1.5">
-                    <i class="fa-solid fa-pen text-teal-600 ml-1"></i> قرار المدير / ملاحظة:
-                  </label>
-                  <textarea 
-                    rows="2"
-                    onchange="updateItemNote('${section.id}', '${item.id}', this.value)"
-                    placeholder="اكتب قرارك أو توجيهك هنا..."
-                    class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition"
-                  >${escapeHtml(item.note || '')}</textarea>
-                </div>
+          el.innerHTML = `
+            <div class="item-head">
+              <div>
+                <p class="item-title">${item.title}</p>
+                ${item.meta ? `<div class="item-meta">${item.meta}</div>` : ''}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn ${item.done ? 'btn-outline' : 'btn-success'}" onclick="toggleDone('${item.id}')">
+                  ${item.done ? 'إعادة فتح' : 'تم الإنجاز'}
+                </button>
+                <button class="btn btn-danger" onclick="deleteItem('${item.id}')">حذف</button>
               </div>
             </div>
+            ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+            ${aiTableHtml}
+            <div class="item-note-row">
+              <input id="note-${item.id}" type="text" value="${escapeHtml(item.note || '')}" placeholder="قرار المدير / ملاحظة..." />
+              <button class="btn btn-primary" onclick="saveNote('${item.id}')">حفظ القرار</button>
+            </div>
           `;
-          body.appendChild(itemEl);
+          body.appendChild(el);
         });
       }
 
-      document.getElementById('sectionModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      document.getElementById('detailsModal').classList.add('open');
     }
 
-    function closeSectionModal() {
-      document.getElementById('sectionModal').classList.add('hidden');
-      document.body.style.overflow = '';
-      activeSectionId = null;
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
     }
 
-    // تحديث حالة الإنجاز
-    function toggleItemComplete(sectionId, itemId, isChecked) {
-      const section = appData.sections.find(s => s.id === sectionId);
-      if (!section) return;
-      const item = section.items.find(i => i.id === itemId);
+    async function toggleDone(id) {
+      const item = state.items.find(i => i.id === id);
       if (!item) return;
-
-      item.completed = isChecked;
-      saveData();
+      item.done = !item.done;
       renderDashboard();
-      if (activeSectionId === sectionId) {
-        openSectionModal(sectionId);
-      }
-      // تحديث نتائج البحث إن كانت ظاهرة
-      const query = document.getElementById('searchInput').value.trim();
-      if (query) handleSearch(query);
+      openCategoryModal(currentCategoryId);
+      await saveDashboardState();
     }
 
-    // تحديث ملاحظة / قرار المدير
-    function updateItemNote(sectionId, itemId, noteText) {
-      const section = appData.sections.find(s => s.id === sectionId);
-      if (!section) return;
-      const item = section.items.find(i => i.id === itemId);
+    async function saveNote(id) {
+      const item = state.items.find(i => i.id === id);
       if (!item) return;
-
-      item.note = noteText;
-      saveData();
-      showToast('تم حفظ قرار / ملاحظة المدير');
+      item.note = document.getElementById(`note-${id}`).value.trim();
+      renderDashboard();
+      await saveDashboardState();
     }
 
-    // البحث الفوري داخل جميع البنود
-    function handleSearch(query) {
-      const q = query.trim().toLowerCase();
-      const resultsSection = document.getElementById('searchResultsSection');
-      const resultsList = document.getElementById('searchResultsList');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const badge = document.getElementById('searchCountBadge');
-
-      if (!q) {
-        resultsSection.classList.add('hidden');
-        clearBtn.classList.add('hidden');
-        return;
-      }
-
-      clearBtn.classList.remove('hidden');
-      resultsSection.classList.remove('hidden');
-
-      const matches = [];
-      appData.sections.forEach(sec => {
-        sec.items.forEach(item => {
-          const text = `${item.title} ${item.details || ''} ${item.tag || ''} ${item.note || ''}`.toLowerCase();
-          if (text.includes(q)) {
-            matches.push({ section: sec, item });
-          }
-        });
-      });
-
-      badge.textContent = matches.length;
-      resultsList.innerHTML = '';
-
-      if (matches.length === 0) {
-        resultsList.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">لا توجد نتائج مطابقة للبحث "${escapeHtml(query)}"</p>`;
-        return;
-      }
-
-      matches.forEach(({ section, item }) => {
-        const div = document.createElement('div');
-        div.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 hover:border-teal-300 transition cursor-pointer';
-        div.onclick = () => openSectionModal(section.id);
-        div.innerHTML = `
-          <div class="min-w-0">
-            <span class="text-[11px] font-bold ${section.colorText} ${section.colorLight} px-2 py-0.5 rounded-full">${section.title}</span>
-            <p class="text-sm font-bold text-slate-800 mt-1 truncate ${item.completed ? 'line-through text-slate-400' : ''}">${escapeHtml(item.title)}</p>
-          </div>
-          <span class="text-xs text-teal-600 font-bold shrink-0">عرض <i class="fa-solid fa-chevron-left mr-1"></i></span>
-        `;
-        resultsList.appendChild(div);
-      });
+    async function deleteItem(id) {
+      if (!confirm('هل تريد حذف هذا البند؟')) return;
+      state.items = state.items.filter(i => i.id !== id);
+      renderDashboard();
+      openCategoryModal(currentCategoryId);
+      await saveDashboardState();
     }
 
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      handleSearch('');
-    }
-
-    // وضع الإدارة (Admin Mode)
     function openAdminModal() {
-      document.getElementById('adminDateInput').value = appData.date;
-
-      const select = document.getElementById('adminSectionSelect');
-      const filter = document.getElementById('adminManageFilter');
-      select.innerHTML = '';
-      filter.innerHTML = '';
-
-      appData.sections.forEach(sec => {
-        const opt1 = document.createElement('option');
-        opt1.value = sec.id;
-        opt1.textContent = `${sec.title} (${sec.items.length})`;
-        select.appendChild(opt1);
-
-        const opt2 = document.createElement('option');
-        opt2.value = sec.id;
-        opt2.textContent = sec.title;
-        filter.appendChild(opt2);
-      });
-
-      renderAdminItemsList();
-      document.getElementById('adminModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      document.getElementById('dateInput').value = state.reportDate;
+      const sel = document.getElementById('itemCategory');
+      sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+      document.getElementById('adminModal').classList.add('open');
     }
 
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function saveAdminDate() {
-      const val = document.getElementById('adminDateInput').value.trim();
-      if (!val) return showToast('يرجى إدخال التاريخ', true);
-      appData.date = val;
-      saveData();
+    async function updateReportDate() {
+      const val = document.getElementById('dateInput').value.trim();
+      if (!val) return;
+      state.reportDate = val;
       renderDashboard();
-      showToast('تم تحديث التاريخ بنجاح');
+      await saveDashboardState();
     }
 
-    function addNewItem() {
-      const sectionId = document.getElementById('adminSectionSelect').value;
-      const tag = document.getElementById('adminItemTag').value.trim();
-      const title = document.getElementById('adminItemTitle').value.trim();
-      const details = document.getElementById('adminItemDetails').value.trim();
-
+    async function addNewItem() {
+      const category = document.getElementById('itemCategory').value;
+      const title = document.getElementById('itemTitle').value.trim();
+      const desc = document.getElementById('itemDesc').value.trim();
+      const meta = document.getElementById('itemMeta').value.trim();
       if (!title) {
-        return showToast('يرجى كتابة عنوان البند', true);
+        alert('الرجاء كتابة عنوان البند.');
+        return;
       }
-
-      const section = appData.sections.find(s => s.id === sectionId);
-      if (!section) return;
-
-      section.items.push({
-        id: 'item-' + Date.now(),
-        tag,
+      state.items.unshift({
+        id: 'i_' + Date.now(),
+        category,
         title,
-        details,
-        completed: false,
+        meta,
+        desc,
+        done: false,
         note: ''
       });
-
-      saveData();
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemDesc').value = '';
+      document.getElementById('itemMeta').value = '';
       renderDashboard();
-      document.getElementById('adminItemTag').value = '';
-      document.getElementById('adminItemTitle').value = '';
-      document.getElementById('adminItemDetails').value = '';
-      document.getElementById('adminManageFilter').value = sectionId;
-      renderAdminItemsList();
-      showToast('تمت إضافة البند بنجاح');
+      closeModal('adminModal');
+      await saveDashboardState();
     }
 
-    function renderAdminItemsList() {
-      const sectionId = document.getElementById('adminManageFilter').value;
-      const section = appData.sections.find(s => s.id === sectionId);
-      const list = document.getElementById('adminItemsList');
-      list.innerHTML = '';
-
-      if (!section || section.items.length === 0) {
-        list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">لا توجد بنود في هذا القسم حالياً.</p>';
-        return;
-      }
-
-      section.items.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm';
-        row.innerHTML = `
-          <span class="font-semibold text-slate-800 truncate flex-1">${idx + 1}. ${escapeHtml(item.title)}</span>
-          <button onclick="deleteItem('${section.id}', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition cursor-pointer shrink-0">
-            <i class="fa-solid fa-trash-can ml-1"></i> حذف
-          </button>
-        `;
-        list.appendChild(row);
-      });
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'detailsModal') currentCategoryId = null;
     }
 
-    function deleteItem(sectionId, itemId) {
-      const section = appData.sections.find(s => s.id === sectionId);
-      if (!section) return;
-      section.items = section.items.filter(i => i.id !== itemId);
-      saveData();
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    // التشغيل الأولي
+    (async function init() {
+      await loadDashboardState();
       renderDashboard();
-      renderAdminItemsList();
-      showToast('تم حذف البند');
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    // إغلاق النوافذ عند الضغط خارجها أو على زر Escape
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeSectionModal();
-        closeAdminModal();
-      }
-    });
-
-    // تشغيل التطبيق عند التحميل
-    loadData();
-    renderDashboard();
+    })();
   </script>
 </body>
 </html>
